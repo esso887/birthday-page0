@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💗</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Neue', cursive;
+    background: #fff; /* Pinterest white background */
+    overflow-x: hidden;
+}
+
+/* pages */
+.page {
+    display: none;
+    text-align: center;
+    padding: 50px 20px;
+    animation: fade 1s;
+}
+
+.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* All headers */
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 50px;
+    color: #ff1a66;
+    margin-bottom: 20px;
+}
+
+/* Pinterest-style decoration images */
+.pinterest-img {
+    position: absolute;
+    width: 100px;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+.pinterest-img:hover { transform: scale(1.1) rotate(-5deg); }
+
+/* Page1: Gift button */
+#giftBtn {
+    padding: 15px 30px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 22px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s;
+}
+#giftBtn:hover {
+    transform: scale(1.1);
+}
+
+/* message page */
+.message-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.message-container p {
+    font-size: 26px;
+    max-width: 500px;
+}
+
+/* cat image */
+#imgCat {
+    width: 150px;
+    border-radius: 15px;
+}
+
+/* gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.gallery img, .gallery video {
+    width: 100%;
+    border-radius: 20px;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.gallery img:hover, .gallery video:hover {
+    transform: scale(1.1);
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: #ff4d88;
+    animation: float 5s linear infinite;
+    z-index: 100;
+}
+@keyframes float { 0% {transform: translateY(0);} 100% {transform: translateY(-100vh);} }
+
+/* funny button animation */
+@keyframes shake {
+    0% {transform: translateX(0);}
+    25% {transform: translateX(-5px);}
+    50% {transform: translateX(5px);}
+    75% {transform: translateX(-5px);}
+    100% {transform: translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page1: Pinterest-style -->
+<div class="page active" id="page1">
+    <h1>Happy Birthday 💗</h1>
+    <img src="cake.png" style="width:200px;margin:20px auto;">
+    
+    <!-- Pinterest decorations -->
+    <img src="img1.jpg" class="pinterest-img" style="top:50px; left:20px;">
+    <img src="img2.jpg" class="pinterest-img" style="top:100px; right:50px;">
+    <img src="img3.jpg" class="pinterest-img" style="top:200px; left:80px;">
+    <img src="img4.jpg" class="pinterest-img" style="top:300px; right:100px;">
+    
+    <br><br>
+    <button id="giftBtn" onclick="goToPage2()">Open your gift 🎁</button>
+</div>
+
+<!-- Page2: Message -->
+<div class="page" id="page2">
+    <div class="message-container">
+        <p>My dears, Roses are red, sky is blue, I just wanted to say Happy Birthday to you!</p>
+        <img src="img12.jpg" id="imgCat">
+    </div>
+    <br>
+    <button onclick="goToPage3()">Next 🎀</button>
+</div>
+
+<!-- Page3: Our Memories -->
+<div class="page" id="page3">
+    <h1>Our Memories 📸</h1>
+    <div class="gallery">
+        <img src="img1.jpg">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+        <img src="img4.jpg">
+        <img src="img5.jpg">
+        <img src="img6.jpg">
+        <img src="img7.jpg">
+        <img src="img8.jpg">
+        <img src="img9.jpg">
+        <img src="img10.jpg">
+        <img src="img11.jpg">
+        <video controls src="vid1.mp4"></video>
+        <video controls src="vid2.mp4"></video>
+    </div>
+</div>
+
+<script>
+function goToPage2() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+function goToPage3() {
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page3").classList.add("active");
+}
+
+/* floating hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+/* funny button shake */
+setInterval(() => {
+    const btn = document.getElementById("giftBtn");
+    btn.style.animation = "shake 0.5s";
+    setTimeout(() => { btn.style.animation = ""; }, 500);
+}, 4000);
+</script>
+
+</body>
+</html>
